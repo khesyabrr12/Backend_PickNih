@@ -6,7 +6,7 @@ import path from "node:path";
 dotenv.config();
 
 const caCert = process.env.DB_CA_CERT
-  ? process.env.DB_CA_CERT.replace(/\\n/g, "\n")
+  ? process.env.DB_CA_CERT.replace(/\\n/g, "\n").trim()
   : fs.readFileSync(path.resolve(process.cwd(), "certs/ca.pem"), "utf8");
 
 const db = mysql.createPool({
